@@ -1,9 +1,10 @@
 package io.github.movebrickschi.agent.study.controller;
 
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
-import dev.langchain4j.model.ollama.OllamaChatModel;
+import dev.langchain4j.model.chat.ChatLanguageModel;
 import dev.langchain4j.service.AiServices;
 import io.github.movebrickschi.agent.study.assistant.CodeAuditAssistant;
+import io.github.movebrickschi.agent.study.config.OllamaModelFactory;
 import io.github.movebrickschi.agent.study.tools.CodeAuditTools;
 
 /**
@@ -15,11 +16,7 @@ public class MainController {
 
     public static void main(String[] args) {
         // 2. 初始化本地 Qwen 2.5
-        OllamaChatModel model = OllamaChatModel.builder()
-                .baseUrl("http://localhost:11434")
-                .modelName("qwen2.5:7b")
-                .logRequests(true) // 开启日志，你可以看到 System Message 是如何发给 Ollama 的
-                .build();
+        ChatLanguageModel model = OllamaModelFactory.createWithLog();
 
         // 3. 构建 Agent
         CodeAuditAssistant auditor = AiServices.builder(CodeAuditAssistant.class)

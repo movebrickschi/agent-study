@@ -2,24 +2,17 @@ package io.github.movebrickschi.agent.study.agents;
 
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.chat.ChatLanguageModel;
-import dev.langchain4j.model.ollama.OllamaChatModel;
 import dev.langchain4j.service.AiServices;
 import io.github.movebrickschi.agent.study.assistant.CodeAuditAssistant;
+import io.github.movebrickschi.agent.study.config.OllamaModelFactory;
 import io.github.movebrickschi.agent.study.tools.CodeAuditTools;
-
-import java.time.Duration;
 
 public class OllamaQwenAuditAgent {
 
     public static void main(String[] args) {
 
         // 1. 初始化 Ollama 上的 Qwen 2.5 模型
-        ChatLanguageModel model = OllamaChatModel.builder()
-                .baseUrl("http://localhost:11434") // Ollama 默认地址
-                .modelName("qwen2.5:7b")             // 对应你 ollama pull 的模型名称
-                .temperature(0.0)                  // 审计任务建议设为 0，保证结果确定性
-                .timeout(Duration.ofMinutes(2))    // 本地推理可能较慢，建议延长超时时间
-                .build();
+        ChatLanguageModel model = OllamaModelFactory.createDefault();
 
         // 2. 绑定工具类和助手接口
         CodeAuditAssistant assistant = AiServices.builder(CodeAuditAssistant.class)
